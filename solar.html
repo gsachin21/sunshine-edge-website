@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solar & Renewable Energy Consulting — Sunshine Edge Advisors LLP</title>
+  <meta name="description" content="Expert solar and renewable energy consulting in India — project feasibility, financial modelling, regulatory approvals, financing advisory, EPC management, and performance monitoring.">
+  <meta name="keywords" content="solar energy consulting India, renewable energy advisory, solar project feasibility India, solar financing advisory, EPC management India, rooftop solar consulting, solar ROI analysis, green energy advisory India">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <style>
+    /* Solar page styles */
+    .solar-journey {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      border: 1px solid var(--mist);
+      margin-top: 3rem;
+    }
+    .journey-phase {
+      padding: 2.5rem 2rem;
+      position: relative;
+      border-right: 1px solid var(--mist);
+    }
+    .journey-phase:last-child { border-right: none; }
+    .journey-phase:nth-child(1) { background: var(--forest); }
+    .journey-phase:nth-child(2) { background: var(--warm-white); }
+    .journey-phase:nth-child(3) { background: #0a1e2c; }
+    .jp-num { font-family: var(--serif); font-size: 3.5rem; font-weight: 400; opacity: 0.08; line-height: 1; margin-bottom: -0.5rem; color: #fff; }
+    .jp-num--dark { color: var(--forest); }
+    .jp-icon { font-size: 1.8rem; margin-bottom: 0.75rem; }
+    .jp-phase { font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 500; margin-bottom: 0.5rem; color: var(--gold); }
+    .jp-title { font-family: var(--serif); font-size: 1.3rem; font-weight: 500; margin-bottom: 0.75rem; }
+    .jp-title--light { color: var(--cream); }
+    .jp-title--dark { color: var(--forest); }
+    .jp-items { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+    .jp-items li { font-size: 0.83rem; font-weight: 300; display: flex; align-items: flex-start; gap: 0.6rem; line-height: 1.5; }
+    .jp-items--light li { color: rgba(245,242,236,0.78); }
+    .jp-items--light li::before { content: '→'; color: var(--gold); font-size: 0.7rem; flex-shrink: 0; }
+    .jp-items--dark li { color: var(--text-body); }
+    .jp-items--dark li::before { content: '→'; color: var(--sage); font-size: 0.7rem; flex-shrink: 0; }
+
+    /* ROI PANEL */
+    .roi-section { background: var(--gold-light); padding: var(--section-pad); }
+    .roi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .roi-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--mist); border: 1px solid var(--mist); }
+    .roi-metric { background: #fff; padding: 2rem 1.5rem; text-align: center; }
+    .roi-metric-val { font-family: var(--serif); font-size: 2.2rem; font-weight: 500; color: var(--forest); line-height: 1; margin-bottom: 0.3rem; }
+    .roi-metric-label { font-size: 0.78rem; color: var(--text-muted); line-height: 1.4; }
+
+    /* PROJECT TYPES */
+    .project-types { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border: 1px solid var(--mist); margin-top: 3rem; }
+    .pt-card { padding: 2rem 1.5rem; border-right: 1px solid var(--mist); text-align: center; background: var(--warm-white); transition: background var(--ease); }
+    .pt-card:last-child { border-right: none; }
+    .pt-card:hover { background: #fff; }
+    .pt-icon { font-size: 2rem; margin-bottom: 0.75rem; }
+    .pt-title { font-family: var(--serif); font-size: 1rem; font-weight: 500; color: var(--forest); margin-bottom: 0.4rem; }
+    .pt-scale { font-size: 0.75rem; color: var(--gold); letter-spacing: 0.06em; text-transform: uppercase; font-weight: 500; margin-bottom: 0.5rem; }
+    .pt-desc { font-size: 0.8rem; color: var(--text-muted); line-height: 1.55; }
+
+    @media (max-width: 900px) {
+      .solar-journey { grid-template-columns: 1fr; }
+      .journey-phase { border-right: none; border-bottom: 1px solid var(--mist); }
+      .roi-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .project-types { grid-template-columns: 1fr 1fr; }
+      .project-types .pt-card:nth-child(2) { border-right: none; }
+      .project-types .pt-card:not(:nth-last-child(-n+2)) { border-bottom: 1px solid var(--mist); }
+    }
+    @media (max-width: 600px) {
+      .project-types { grid-template-columns: 1fr; }
+      .project-types .pt-card { border-right: none; border-bottom: 1px solid var(--mist); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">
+    <img src="assets/logo.jpeg" alt="Sunshine Edge Advisors LLP logo">
+    <div class="nav-logo-text">
+      <span class="nav-logo-name">Sunshine Edge <span>Advisors LLP</span></span>
+      <span class="nav-logo-tagline">Insight · Impact · Innovation</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li>
+      <a class="dropdown-toggle active">Our Practice</a>
+      <div class="dropdown-menu">
+        <div class="dm-label">Three Verticals</div>
+        <a href="legal.html">⚖️ &nbsp;Corporate Legal Consulting</a>
+        <a href="solar.html">☀️ &nbsp;Solar &amp; Renewable Energy</a>
+        <a href="csr.html">🌱 &nbsp;Social Impact &amp; CSR</a>
+      </div>
+    </li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="nav-cta">Book a Consultation</a>
+  <button class="hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-nav">
+  <a href="index.html">Home</a>
+  <a href="services.html">Services</a>
+  <div class="m-label">Our Practice</div>
+  <a href="legal.html" class="m-sub">⚖️  Corporate Legal Consulting</a>
+  <a href="solar.html" class="m-sub">☀️  Solar &amp; Renewable Energy</a>
+  <a href="csr.html" class="m-sub">🌱  Social Impact &amp; CSR</a>
+  <a href="about.html">About Us</a>
+  <a href="contact.html">Contact</a>
+  <a href="contact.html" class="m-cta">Book a Consultation</a>
+</div>
+
+<!-- PAGE HERO -->
+<div class="page-hero page-hero--solar">
+  <div class="page-hero-inner">
+    <nav class="breadcrumb">
+      <a href="index.html">Home</a><span>›</span>
+      <a href="services.html">Services</a><span>›</span>
+      <span style="color:var(--gold);">Solar &amp; Renewable Energy</span>
+    </nav>
+    <p class="label fade-up">Vertical 02 — Solar &amp; Renewable Energy Consulting</p>
+    <h1 class="heading-xl fade-up fade-up-1">From Feasibility to <em>Full Operation.</em></h1>
+    <p class="fade-up fade-up-2">End-to-end solar advisory that turns renewable energy ambition into bankable reality. We guide businesses, developers, and institutions through every stage — from the first site walk to the first unit of green power generated.</p>
+    <div style="margin-top:2rem;" class="fade-up fade-up-3">
+      <a href="contact.html" class="btn btn-primary">Get a Feasibility Study</a>
+      <a href="#solar-services" class="btn btn-outline-light" style="margin-left:1rem;">Explore Services</a>
+    </div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-row reveal">
+  <div class="stat-cell">
+    <div class="stat-num">500<span style="font-size:1.5rem;">GW</span></div>
+    <div class="stat-label">India's 2030 renewable energy target</div>
+  </div>
+  <div class="stat-cell">
+    <div class="stat-num">9<span style="font-size:1.5rem;">–12%</span></div>
+    <div class="stat-label">Typical IRR range for well-structured solar projects</div>
+  </div>
+  <div class="stat-cell">
+    <div class="stat-num">25<span style="font-size:1.5rem;">yr</span></div>
+    <div class="stat-label">Standard solar panel performance horizon</div>
+  </div>
+  <div class="stat-cell">
+    <div class="stat-num">30<span style="font-size:1.5rem;">–40%</span></div>
+    <div class="stat-label">Typical reduction in electricity costs post-solar</div>
+  </div>
+</div>
+
+<!-- PROJECT JOURNEY -->
+<section class="section-pad" id="solar-services">
+  <div class="section-intro reveal">
+    <p class="label label--sage">The Solar Journey</p>
+    <h2 class="heading-lg">Advisory Across the <em>Full Project Lifecycle</em></h2>
+    <p class="body-md muted" style="max-width:580px;">Solar projects fail most often at the feasibility, financing, or execution stage. We provide expert guidance at each critical juncture — reducing risk and accelerating returns.</p>
+  </div>
+  <div class="solar-journey reveal">
+    <div class="journey-phase">
+      <div class="jp-num">01</div>
+      <div class="jp-icon">🔍</div>
+      <p class="jp-phase">Phase One</p>
+      <h3 class="jp-title jp-title--light">Assess &amp; Plan</h3>
+      <ul class="jp-items jp-items--light">
+        <li>Site assessment and shadow analysis</li>
+        <li>Solar irradiation and yield modelling</li>
+        <li>Technical feasibility report</li>
+        <li>Grid connectivity assessment</li>
+        <li>Regulatory and tariff landscape review</li>
+      </ul>
+    </div>
+    <div class="journey-phase">
+      <div class="jp-num" style="color:var(--forest);">02</div>
+      <div class="jp-icon">💰</div>
+      <p class="jp-phase">Phase Two</p>
+      <h3 class="jp-title jp-title--dark">Finance &amp; Structure</h3>
+      <ul class="jp-items jp-items--dark">
+        <li>Financial modelling and ROI projections</li>
+        <li>CAPEX vs OPEX (PPA) model analysis</li>
+        <li>Subsidy and incentive advisory (PM-KUSUM, SECI)</li>
+        <li>Lender identification and term negotiation</li>
+        <li>Carbon credit and REC advisory</li>
+      </ul>
+    </div>
+    <div class="journey-phase">
+      <div class="jp-num">03</div>
+      <div class="jp-icon">⚡</div>
+      <p class="jp-phase">Phase Three</p>
+      <h3 class="jp-title jp-title--light">Implement &amp; Monitor</h3>
+      <ul class="jp-items jp-items--light">
+        <li>Tender preparation and vendor shortlisting</li>
+        <li>EPC contract drafting and negotiation</li>
+        <li>Construction supervision advisory</li>
+        <li>Commissioning and grid synchronisation</li>
+        <li>Performance monitoring and O&amp;M oversight</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ROI SECTION -->
+<section class="roi-section">
+  <div class="roi-grid">
+    <div class="reveal">
+      <p class="label label--sage" style="margin-bottom:0.75rem;">The Business Case</p>
+      <h2 class="heading-lg" style="color:var(--forest);margin-bottom:1.25rem;">Solar as a <em>Strategic Asset</em></h2>
+      <p class="body-lg muted" style="margin-bottom:1.5rem;">For Indian companies, solar is no longer just an ESG statement — it is a financial imperative. With electricity costs rising and solar LCOE at record lows, the business case has never been stronger.</p>
+      <p class="body-md muted" style="margin-bottom:2rem;">Our financial modelling team builds rigorous, investor-grade ROI analysis that boards and lenders trust. We factor in tariff schedules, net metering policy, accelerated depreciation, and carbon pricing trajectories.</p>
+      <a href="contact.html" class="btn btn-forest">Commission a Feasibility Study</a>
+    </div>
+    <div class="reveal">
+      <div class="roi-metrics">
+        <div class="roi-metric">
+          <div class="roi-metric-val">₹8–12</div>
+          <div class="roi-metric-label">Typical solar cost per unit vs ₹7–14 grid tariff</div>
+        </div>
+        <div class="roi-metric">
+          <div class="roi-metric-val">5–7 yr</div>
+          <div class="roi-metric-label">Payback period for industrial / commercial installations</div>
+        </div>
+        <div class="roi-metric">
+          <div class="roi-metric-val">40%</div>
+          <div class="roi-metric-val" style="font-size:1rem;">Accelerated</div>
+          <div class="roi-metric-label">Depreciation benefit available under Indian tax law</div>
+        </div>
+        <div class="roi-metric">
+          <div class="roi-metric-val">25+ yr</div>
+          <div class="roi-metric-label">Asset life generating returns long after payback</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE GRID -->
+<section class="section-pad" style="background:var(--warm-white);">
+  <div class="section-intro reveal">
+    <p class="label label--sage">Our Solar Services</p>
+    <h2 class="heading-lg">What We <em>Deliver</em></h2>
+  </div>
+  <div class="service-grid reveal">
+    <div class="service-card service-card--sage">
+      <div class="service-card-icon">🗺️</div>
+      <h3 class="service-card-title">Project Feasibility &amp; Site Assessment</h3>
+      <p class="service-card-text">Rigorous technical and financial feasibility reports — shadow analysis, irradiation data, soil testing advisory, and yield projections — giving developers and investors the data they need to commit.</p>
+    </div>
+    <div class="service-card service-card--sage">
+      <div class="service-card-icon">📊</div>
+      <h3 class="service-card-title">Financial Modelling &amp; ROI Analysis</h3>
+      <p class="service-card-text">Investor-grade financial models covering CAPEX, O&amp;M costs, tariff revenue, incentive schedules, accelerated depreciation, and full IRR/NPV analysis across project scenarios.</p>
+    </div>
+    <div class="service-card service-card--sage">
+      <div class="service-card-icon">📜</div>
+      <h3 class="service-card-title">Regulatory &amp; Grid Approval Advisory</h3>
+      <p class="service-card-text">Navigation of DISCOM approvals, net metering applications, open access permissions, grid connectivity consents, and state-level renewable energy policy compliance.</p>
+    </div>
+    <div class="service-card service-card--sage">
+      <div class="service-card-icon">🏗️</div>
+      <h3 class="service-card-title">Vendor Selection &amp; EPC Management</h3>
+      <p class="service-card-text">Preparation of RFQ/RFP documents, technical bid evaluation, EPC contract structuring, and construction-phase advisory — ensuring quality, timeline, and cost discipline.</p>
+    </div>
+    <div class="service-card service-card--sage">
+      <div class="service-card-icon">💳</div>
+      <h3 class="service-card-title">Financing &amp; Subsidy Advisory</h3>
+      <p class="service-card-text">Identification and structuring of project finance — bank loans, green bonds, PM-KUSUM, SECI tenders, MNRE subsidies, state incentives, and international climate finance windows.</p>
+    </div>
+    <div class="service-card service-card--sage">
+      <div class="service-card-icon">📡</div>
+      <h3 class="service-card-title">Performance Monitoring &amp; O&amp;M Advisory</h3>
+      <p class="service-card-text">Post-commissioning performance benchmarking, O&amp;M contract review, generation shortfall analysis, and periodic technical audits to protect asset performance over its operating life.</p>
+    </div>
+    <div class="service-card service-card--sage">
+      <div class="service-card-icon">🔋</div>
+      <h3 class="service-card-title">Storage &amp; Hybrid System Advisory</h3>
+      <p class="service-card-text">Advisory on battery energy storage systems (BESS), hybrid solar-wind configurations, and demand-side management — for clients seeking grid independence or 24/7 green power.</p>
+    </div>
+    <div class="service-card service-card--sage">
+      <div class="service-card-icon">🌿</div>
+      <h3 class="service-card-title">Carbon Credit &amp; REC Advisory</h3>
+      <p class="service-card-text">Guidance on Renewable Energy Certificates (RECs), carbon credit registration, voluntary carbon markets, and ESG/Scope 2 emission reduction reporting for corporate sustainability goals.</p>
+    </div>
+    <div class="service-card service-card--sage">
+      <div class="service-card-icon">📐</div>
+      <h3 class="service-card-title">Due Diligence for Solar Acquisitions</h3>
+      <p class="service-card-text">Technical, legal, and financial due diligence for investors acquiring operating solar assets or development-stage projects — covering title, grid agreements, PPA review, and performance history.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECT TYPES -->
+<section class="section-pad" style="background:var(--cream);">
+  <div class="section-intro reveal">
+    <p class="label label--sage">Project Types</p>
+    <h2 class="heading-lg">We Work Across <em>Every Scale</em></h2>
+  </div>
+  <div class="project-types reveal">
+    <div class="pt-card">
+      <div class="pt-icon">🏠</div>
+      <div class="pt-scale">1 kW – 100 kW</div>
+      <h3 class="pt-title">Rooftop Solar</h3>
+      <p class="pt-desc">Residential, commercial, and institutional rooftop installations — maximising net metering benefit and minimising grid dependency.</p>
+    </div>
+    <div class="pt-card">
+      <div class="pt-icon">🏭</div>
+      <div class="pt-scale">100 kW – 5 MW</div>
+      <h3 class="pt-title">Industrial &amp; C&amp;I</h3>
+      <p class="pt-desc">Ground-mounted and rooftop systems for factories, warehouses, campuses, and commercial complexes — often with open access or PPA structures.</p>
+    </div>
+    <div class="pt-card">
+      <div class="pt-icon">🌄</div>
+      <div class="pt-scale">5 MW – 100 MW+</div>
+      <h3 class="pt-title">Utility-Scale Solar</h3>
+      <p class="pt-desc">Large ground-mounted solar parks, SECI/NTPC tender advisory, and project development support for IPPs and state utilities.</p>
+    </div>
+    <div class="pt-card">
+      <div class="pt-icon">🌾</div>
+      <div class="pt-scale">Agri-Solar</div>
+      <h3 class="pt-title">PM-KUSUM &amp; Agri</h3>
+      <p class="pt-desc">PM-KUSUM component advisory for agricultural pump solarisation and farmer income enhancement through dual land use solar-agri models.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-band">
+  <p class="label label--white reveal">Start Your Solar Journey</p>
+  <h2 class="heading-lg reveal">Turn Renewable Ambition Into <em>Bankable Reality</em></h2>
+  <p class="reveal">From a rooftop feasibility study to a 50 MW project — our solar advisory team is ready to guide you from the first conversation to the first unit generated.</p>
+  <div class="btn-group reveal">
+    <a href="contact.html" class="btn btn-primary">Request a Feasibility Study</a>
+    <a href="csr.html" class="btn btn-outline-light">Explore CSR &amp; ESG Services</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <a href="index.html" class="footer-logo">
+        <img src="assets/logo.jpeg" alt="Sunshine Edge Advisors LLP">
+        <span class="footer-logo-name">Sunshine Edge <span>Advisors LLP</span></span>
+      </a>
+      <p class="footer-tagline">A multidisciplinary advisory firm at the intersection of corporate law, solar energy, and social impact.</p>
+      <p style="font-size:0.82rem;margin-top:1.25rem;"><a href="mailto:connect.sunshine@sunshineedge.in" style="color:var(--gold);">connect.sunshine@sunshineedge.in</a></p>
+    </div>
+    <div>
+      <p class="footer-col-title">Solar Services</p>
+      <ul class="footer-links">
+        <li><a href="solar.html">Feasibility Studies</a></li>
+        <li><a href="solar.html">Financial Modelling</a></li>
+        <li><a href="solar.html">Regulatory Approvals</a></li>
+        <li><a href="solar.html">EPC Management</a></li>
+        <li><a href="solar.html">Financing Advisory</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-title">Other Verticals</p>
+      <ul class="footer-links">
+        <li><a href="legal.html">Corporate Legal</a></li>
+        <li><a href="csr.html">Social Impact &amp; CSR</a></li>
+        <li><a href="services.html">All Services</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-title">Company</p>
+      <ul class="footer-links">
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="contact.html">Book a Consultation</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Sunshine Edge Advisors LLP. All rights reserved.</span>
+    <span>Corporate Advisory · Solar Energy · Social Impact</span>
+  </div>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>

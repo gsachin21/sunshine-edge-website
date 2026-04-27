@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact & Book a Consultation | Sunshine Edge Advisors LLP</title>
+  <meta name="description" content="Book a consultation with Sunshine Edge Advisors LLP — corporate legal, solar energy, or CSR advisory. Contact us at connect.sunshine@sunshineedge.in.">
+  <meta name="keywords" content="contact Sunshine Edge, book consultation India, advisory firm contact, corporate legal advisory consultation, solar CSR consulting contact">
+  <link rel="canonical" href="https://www.sunshineedge.in/contact.html">
+  <link rel="stylesheet" href="css/main.css">
+  <style>
+    /* Contact page styles */
+    .contact-hero {
+      background: var(--forest);
+      padding: calc(72px + 4rem) var(--gutter) 4rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .contact-hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at center, rgba(184,146,58,0.08) 0%, transparent 65%);
+    }
+    .contact-hero .container { position: relative; z-index: 1; }
+    .contact-hero h1 {
+      font-family: var(--serif); font-size: clamp(2.2rem, 4vw, 3.2rem); font-weight: 500;
+      color: var(--cream); line-height: 1.15; margin-bottom: 1rem;
+    }
+    .contact-hero h1 em { font-style: italic; color: var(--gold); }
+    .contact-hero p {
+      font-size: 1rem; color: rgba(245,242,236,0.6); max-width: 520px;
+      margin-inline: auto; font-weight: 300; line-height: 1.8;
+    }
+
+    /* Main contact layout */
+    .contact-body {
+      padding: 5rem var(--gutter);
+      background: var(--warm-white);
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 5rem;
+      max-width: var(--container);
+      margin-inline: auto;
+      align-items: start;
+    }
+
+    /* Form panel */
+    .form-panel {
+      background: #fff;
+      border: 1px solid var(--mist);
+      padding: 3rem;
+    }
+    .form-panel h2 {
+      font-family: var(--serif); font-size: 1.7rem; font-weight: 500;
+      color: var(--forest); margin-bottom: 0.5rem;
+    }
+    .form-panel > p {
+      font-size: 0.9rem; color: var(--text-muted); margin-bottom: 2rem; font-weight: 300;
+    }
+    .form-row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;
+    }
+
+    /* Vertical selector */
+    .vertical-selector { margin-bottom: 1.5rem; }
+    .vertical-selector label {
+      display: block; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+      font-weight: 500; color: var(--text-body); margin-bottom: 0.75rem;
+    }
+    .vertical-opts {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;
+    }
+    .vertical-opt {
+      position: relative;
+    }
+    .vertical-opt input[type="checkbox"] {
+      position: absolute; opacity: 0; width: 0; height: 0;
+    }
+    .vertical-opt label {
+      display: flex; align-items: center; gap: 0.6rem;
+      padding: 0.75rem 1rem; border: 1px solid var(--mist);
+      cursor: pointer; font-size: 0.82rem; font-weight: 400; letter-spacing: 0;
+      text-transform: none; color: var(--text-body); transition: all 0.2s;
+    }
+    .vertical-opt input:checked + label {
+      border-color: var(--gold); background: var(--gold-light); color: var(--forest);
+    }
+    .vertical-opt label:hover { border-color: var(--gold); }
+    .vertical-opt .vc-icon { font-size: 1rem; }
+
+    /* Full-width checkbox */
+    .vertical-opts .full { grid-column: 1 / -1; }
+
+    /* Submit */
+    .form-submit {
+      margin-top: 2rem; display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;
+    }
+    .form-submit .btn { min-width: 200px; justify-content: center; }
+    .form-note {
+      font-size: 0.78rem; color: var(--text-light); font-weight: 300; line-height: 1.5;
+    }
+
+    /* Success state */
+    .form-success {
+      display: none; text-align: center; padding: 3rem 2rem;
+    }
+    .form-success .success-icon { font-size: 3rem; margin-bottom: 1rem; }
+    .form-success h3 {
+      font-family: var(--serif); font-size: 1.6rem; color: var(--forest); margin-bottom: 0.75rem;
+    }
+    .form-success p { font-size: 0.95rem; color: var(--text-muted); font-weight: 300; }
+
+    /* Info panel */
+    .info-panel { display: flex; flex-direction: column; gap: 1.5rem; }
+
+    .info-card {
+      background: var(--cream); border: 1px solid var(--mist);
+      padding: 2rem;
+    }
+    .info-card h3 {
+      font-family: var(--serif); font-size: 1rem; font-weight: 500;
+      color: var(--forest); margin-bottom: 1rem;
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+    .info-card h3 span { font-size: 1.1rem; }
+
+    .contact-detail {
+      display: flex; gap: 0.75rem; align-items: flex-start; margin-bottom: 0.9rem;
+    }
+    .contact-detail:last-child { margin-bottom: 0; }
+    .contact-detail .label {
+      font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase;
+      font-weight: 500; color: var(--text-muted); min-width: 60px; padding-top: 0.1rem;
+    }
+    .contact-detail .value {
+      font-size: 0.9rem; color: var(--text-body); font-weight: 300; line-height: 1.5;
+    }
+    .contact-detail a.value { color: var(--gold); }
+    .contact-detail a.value:hover { text-decoration: underline; }
+
+    /* Calendar placeholder */
+    .calendar-placeholder {
+      background: var(--forest);
+      padding: 2rem; text-align: center;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    .calendar-placeholder .cal-icon { font-size: 2rem; margin-bottom: 1rem; display: block; }
+    .calendar-placeholder h3 {
+      font-family: var(--serif); font-size: 1.1rem; font-weight: 500;
+      color: var(--cream); margin-bottom: 0.5rem;
+    }
+    .calendar-placeholder p {
+      font-size: 0.82rem; color: rgba(245,242,236,0.5); font-weight: 300;
+      margin-bottom: 1.25rem; line-height: 1.65;
+    }
+    .calendar-placeholder .btn {
+      width: 100%; justify-content: center; font-size: 0.75rem;
+    }
+
+    /* What to expect */
+    .expect-list { margin: 0; padding: 0; }
+    .expect-item {
+      display: flex; gap: 0.75rem; align-items: flex-start;
+      padding: 0.75rem 0; border-bottom: 1px solid var(--mist);
+      font-size: 0.85rem; color: var(--text-body); font-weight: 300; line-height: 1.5;
+    }
+    .expect-item:last-child { border-bottom: none; }
+    .expect-item .check { color: var(--sage); font-size: 0.9rem; flex-shrink: 0; margin-top: 0.1rem; }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .info-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    }
+    @media (max-width: 640px) {
+      .form-panel { padding: 2rem 1.5rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .vertical-opts { grid-template-columns: 1fr; }
+      .vertical-opts .full { grid-column: auto; }
+      .info-panel { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="nav-placeholder"></div>
+
+  <main>
+
+    <!-- ── HERO ── -->
+    <header class="contact-hero">
+      <div class="container">
+        <p class="eyebrow light" style="margin-bottom:1rem;">Get in Touch</p>
+        <h1>Let's Start<br>a <em>Conversation.</em></h1>
+        <p style="margin-top:1rem;">
+          Tell us about your challenge. We'll respond within one business day — and we'll come prepared to actually help, not just pitch.
+        </p>
+      </div>
+    </header>
+
+    <!-- ── CONTACT BODY ── -->
+    <div class="contact-body">
+      <div class="contact-grid">
+
+        <!-- FORM -->
+        <div class="form-panel">
+          <h2>Book a Consultation</h2>
+          <p>Fill in the form below and we'll get back to you within one business day to schedule a call.</p>
+
+          <!-- Success message (hidden initially) -->
+          <div class="form-success">
+            <div class="success-icon">✅</div>
+            <h3>Message received — thank you.</h3>
+            <p>We'll be in touch within one business day. In the meantime, feel free to email us directly at <a href="mailto:connect.sunshine@sunshineedge.in" style="color:var(--gold);">connect.sunshine@sunshineedge.in</a></p>
+          </div>
+
+          <!-- Form -->
+          <form class="contact-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="first-name">First Name *</label>
+                <input type="text" id="first-name" name="first_name" placeholder="Arjun" required>
+              </div>
+              <div class="form-group">
+                <label for="last-name">Last Name *</label>
+                <input type="text" id="last-name" name="last_name" placeholder="Mehta" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Work Email *</label>
+              <input type="email" id="email" name="email" placeholder="arjun@yourcompany.com" required>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210">
+              </div>
+              <div class="form-group">
+                <label for="company">Company / Organisation *</label>
+                <input type="text" id="company" name="company" placeholder="Your Company Ltd." required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="role">Your Role / Title</label>
+              <input type="text" id="role" name="role" placeholder="CEO / CFO / Head of Legal / CSR Head">
+            </div>
+
+            <!-- Vertical selector -->
+            <div class="vertical-selector">
+              <label>Which vertical(s) are you interested in? *</label>
+              <div class="vertical-opts">
+                <div class="vertical-opt">
+                  <input type="checkbox" id="v-legal" name="vertical" value="legal">
+                  <label for="v-legal"><span class="vc-icon">⚖️</span> Corporate Legal Consulting</label>
+                </div>
+                <div class="vertical-opt">
+                  <input type="checkbox" id="v-solar" name="vertical" value="solar">
+                  <label for="v-solar"><span class="vc-icon">☀️</span> Solar & Renewable Energy</label>
+                </div>
+                <div class="vertical-opt">
+                  <input type="checkbox" id="v-csr" name="vertical" value="csr">
+                  <label for="v-csr"><span class="vc-icon">🌍</span> Social Impact & CSR</label>
+                </div>
+                <div class="vertical-opt full">
+                  <input type="checkbox" id="v-all" name="vertical" value="all">
+                  <label for="v-all"><span class="vc-icon">🔗</span> Not sure — help me figure out what I need</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Tell us about your challenge *</label>
+              <textarea id="message" name="message" placeholder="Briefly describe what you're trying to solve or accomplish — we'll come to the call prepared." required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="timeline">What is your timeline?</label>
+              <select id="timeline" name="timeline">
+                <option value="">Select one</option>
+                <option value="urgent">Urgent — need to start immediately</option>
+                <option value="soon">Planning to start within 1–2 months</option>
+                <option value="exploring">Exploring for Q3–Q4 this year</option>
+                <option value="future">Early-stage thinking — next year</option>
+              </select>
+            </div>
+
+            <div class="form-submit">
+              <button type="submit" class="btn btn-gold btn-arrow">Send Enquiry</button>
+              <p class="form-note">We respond within one business day.<br>Your information is kept confidential.</p>
+            </div>
+          </form>
+        </div>
+
+        <!-- INFO PANEL -->
+        <div class="info-panel">
+
+          <!-- Calendar -->
+          <div class="calendar-placeholder">
+            <span class="cal-icon">📅</span>
+            <h3>Prefer to schedule directly?</h3>
+            <p>Use our calendar link to book a 30-minute discovery call at a time that works for you.</p>
+            <!-- Replace href with actual Calendly / Cal.com link -->
+            <a href="#calendar-placeholder" class="btn btn-gold">Schedule a Call →</a>
+            <p style="font-size:0.7rem; margin-top:0.75rem; margin-bottom:0; opacity:0.4;">[Calendar link to be integrated — Calendly / Cal.com]</p>
+          </div>
+
+          <!-- Contact details -->
+          <div class="info-card">
+            <h3><span>📬</span> Contact Details</h3>
+            <div class="contact-detail">
+              <span class="label">Email</span>
+              <a href="mailto:connect.sunshine@sunshineedge.in" class="value">connect.sunshine@sunshineedge.in</a>
+            </div>
+            <div class="contact-detail">
+              <span class="label">Based</span>
+              <span class="value">India (serving clients nationally & internationally)</span>
+            </div>
+            <div class="contact-detail">
+              <span class="label">Response</span>
+              <span class="value">Within 1 business day</span>
+            </div>
+          </div>
+
+          <!-- What to expect -->
+          <div class="info-card">
+            <h3><span>✔️</span> What to Expect</h3>
+            <ul class="expect-list">
+              <li class="expect-item">
+                <span class="check">→</span>
+                We'll confirm your enquiry within one business day and share a few available times for a call.
+              </li>
+              <li class="expect-item">
+                <span class="check">→</span>
+                Your first call is a 30-minute discovery conversation — no sales pitch, just a genuine discussion about your challenge.
+              </li>
+              <li class="expect-item">
+                <span class="check">→</span>
+                We'll come prepared. Please share as much context as you can in the message — it helps us make the call useful from minute one.
+              </li>
+              <li class="expect-item">
+                <span class="check">→</span>
+                If we're not the right fit for your needs, we'll tell you — and suggest who might be.
+              </li>
+            </ul>
+          </div>
+
+          <!-- Verticals quick links -->
+          <div class="info-card">
+            <h3><span>🔗</span> Not Sure Where to Start?</h3>
+            <p style="font-size:0.85rem; color:var(--text-muted); font-weight:300; margin-bottom:1rem;">Browse our practice areas to understand how we can help.</p>
+            <div style="display:flex; flex-direction:column; gap:0.75rem;">
+              <a href="legal.html" style="font-size:0.82rem; color:var(--legal); font-weight:500; display:flex; align-items:center; gap:0.5rem;">⚖️ Corporate Legal Consulting →</a>
+              <a href="solar.html" style="font-size:0.82rem; color:var(--solar); font-weight:500; display:flex; align-items:center; gap:0.5rem;">☀️ Solar & Renewable Energy →</a>
+              <a href="csr.html"   style="font-size:0.82rem; color:var(--impact); font-weight:500; display:flex; align-items:center; gap:0.5rem;">🌍 Social Impact & CSR →</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <style>
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); }
+    .revealed { opacity: 1; transform: none; }
+  </style>
+  <script src="js/main.js"></script>
+  <script>
+    document.getElementById('nav-placeholder').innerHTML    = buildNav('contact');
+    document.getElementById('footer-placeholder').innerHTML = buildFooter();
+  </script>
+</body>
+</html>

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services Overview — Sunshine Edge Advisors LLP</title>
+  <meta name="description" content="Sunshine Edge Advisors LLP provides integrated advisory across three verticals: Corporate Legal Consulting, Solar & Renewable Energy Consulting, and Social Impact & CSR Consulting.">
+  <meta name="keywords" content="corporate advisory India, legal consulting solar CSR, integrated advisory firm India, consulting services India, multidisciplinary advisory">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <style>
+    .engagement-models {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      border: 1px solid var(--mist);
+      margin-top: 3rem;
+    }
+    .em-card { padding: 2.5rem 2rem; border-right: 1px solid var(--mist); }
+    .em-card:last-child { border-right: none; }
+    .em-card:hover { background: var(--cream); }
+    .em-badge { display: inline-block; padding: 0.2rem 0.65rem; font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; margin-bottom: 1rem; }
+    .em-badge--gold { background: var(--gold-light); color: var(--gold); }
+    .em-badge--sage { background: var(--sage-light); color: var(--sage); }
+    .em-badge--teal { background: var(--teal-light); color: var(--teal); }
+    .em-title { font-family: var(--serif); font-size: 1.4rem; font-weight: 500; color: var(--forest); margin-bottom: 0.75rem; }
+    .em-desc { font-size: 0.88rem; color: var(--text-body); line-height: 1.75; font-weight: 300; margin-bottom: 1.25rem; }
+    .em-for { font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 500; color: var(--text-muted); margin-bottom: 0.4rem; }
+    .em-suitable { font-size: 0.85rem; color: var(--forest); font-weight: 400; }
+    .synergy-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+    .synergy-card { padding: 2rem; background: var(--warm-white); border: 1px solid var(--mist); }
+    .synergy-icon { font-size: 1.5rem; margin-bottom: 0.75rem; }
+    .synergy-title { font-family: var(--serif); font-size: 1.1rem; font-weight: 500; color: var(--forest); margin-bottom: 0.6rem; }
+    .synergy-text { font-size: 0.85rem; color: var(--text-muted); line-height: 1.7; }
+    .verticals-nav { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--mist); margin-top: 3rem; }
+    .vn-card { padding: 3rem 2rem; text-align: center; border-right: 1px solid var(--mist); transition: background var(--ease); cursor: pointer; }
+    .vn-card:last-child { border-right: none; }
+    .vn-card:hover { background: var(--cream); }
+    .vn-card:nth-child(1):hover { background: rgba(26,47,30,0.05); }
+    .vn-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+    .vn-num { font-family: var(--serif); font-size: 0.78rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); font-weight: 500; margin-bottom: 0.5rem; }
+    .vn-title { font-family: var(--serif); font-size: 1.3rem; font-weight: 500; color: var(--forest); margin-bottom: 0.75rem; }
+    .vn-link { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; color: var(--gold); display: inline-flex; align-items: center; gap: 0.4rem; transition: gap var(--ease); }
+    .vn-link:hover { gap: 0.8rem; }
+    .vn-link::after { content: '→'; }
+    @media (max-width: 900px) {
+      .engagement-models { grid-template-columns: 1fr; }
+      .em-card { border-right: none; border-bottom: 1px solid var(--mist); }
+      .em-card:last-child { border-bottom: none; }
+      .synergy-grid { grid-template-columns: 1fr; }
+      .verticals-nav { grid-template-columns: 1fr; }
+      .vn-card { border-right: none; border-bottom: 1px solid var(--mist); }
+      .vn-card:last-child { border-bottom: none; }
+    }
+  </style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo">
+    <img src="assets/logo.jpeg" alt="Sunshine Edge Advisors LLP logo">
+    <div class="nav-logo-text">
+      <span class="nav-logo-name">Sunshine Edge <span>Advisors LLP</span></span>
+      <span class="nav-logo-tagline">Insight · Impact · Innovation</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="services.html" class="active">Services</a></li>
+    <li>
+      <a class="dropdown-toggle">Our Practice</a>
+      <div class="dropdown-menu">
+        <div class="dm-label">Three Verticals</div>
+        <a href="legal.html">⚖️ &nbsp;Corporate Legal Consulting</a>
+        <a href="solar.html">☀️ &nbsp;Solar &amp; Renewable Energy</a>
+        <a href="csr.html">🌱 &nbsp;Social Impact &amp; CSR</a>
+      </div>
+    </li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="nav-cta">Book a Consultation</a>
+  <button class="hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-nav">
+  <a href="index.html">Home</a>
+  <a href="services.html">Services</a>
+  <div class="m-label">Our Practice</div>
+  <a href="legal.html" class="m-sub">⚖️  Corporate Legal Consulting</a>
+  <a href="solar.html" class="m-sub">☀️  Solar &amp; Renewable Energy</a>
+  <a href="csr.html" class="m-sub">🌱  Social Impact &amp; CSR</a>
+  <a href="about.html">About Us</a>
+  <a href="contact.html">Contact</a>
+  <a href="contact.html" class="m-cta">Book a Consultation</a>
+</div>
+
+<div class="page-hero page-hero--services">
+  <div class="page-hero-inner">
+    <p class="label fade-up">How We Work</p>
+    <h1 class="heading-xl fade-up fade-up-1">Services Built for <em>Complex Organisations</em></h1>
+    <p class="fade-up fade-up-2">We deliver advisory that is integrated across disciplines, senior-led at every stage, and designed to create durable value — not one-time recommendations.</p>
+  </div>
+</div>
+
+<!-- THREE VERTICALS NAV -->
+<section class="section-pad" style="background:var(--warm-white);">
+  <div class="section-intro reveal">
+    <p class="label">Our Practice Areas</p>
+    <h2 class="heading-lg">Three Verticals. <em>One Firm.</em></h2>
+    <p class="body-md muted" style="max-width:560px;">Each vertical is staffed by specialists. But our clients benefit from the integration — legal experts who understand solar financing, CSR advisors who know compliance law, energy advisors who grasp governance.</p>
+  </div>
+  <div class="verticals-nav reveal">
+    <a href="legal.html" class="vn-card">
+      <div class="vn-icon">⚖️</div>
+      <div class="vn-num">Vertical 01</div>
+      <h3 class="vn-title">Corporate Legal Consulting</h3>
+      <span class="vn-link">Explore Services</span>
+    </a>
+    <a href="solar.html" class="vn-card">
+      <div class="vn-icon">☀️</div>
+      <div class="vn-num">Vertical 02</div>
+      <h3 class="vn-title">Solar &amp; Renewable Energy</h3>
+      <span class="vn-link">Explore Services</span>
+    </a>
+    <a href="csr.html" class="vn-card">
+      <div class="vn-icon">🌱</div>
+      <div class="vn-num">Vertical 03</div>
+      <h3 class="vn-title">Social Impact &amp; CSR</h3>
+      <span class="vn-link">Explore Services</span>
+    </a>
+  </div>
+</section>
+
+<!-- ENGAGEMENT MODELS -->
+<section class="section-pad" style="background:var(--cream);">
+  <div class="section-intro reveal">
+    <p class="label">Engagement Models</p>
+    <h2 class="heading-lg">Flexible Structures for <em>Every Client</em></h2>
+    <p class="body-md muted" style="max-width:540px;">We structure engagements to fit your needs — not the other way around. Whether you need a one-time deliverable or an ongoing advisory partner, we have a model that works.</p>
+  </div>
+  <div class="engagement-models reveal">
+    <div class="em-card">
+      <div class="em-badge em-badge--gold">Most Popular</div>
+      <h3 class="em-title">Retainer Advisory</h3>
+      <p class="em-desc">An ongoing advisory relationship with a dedicated senior advisor — available for questions, reviews, and strategic counsel throughout the month. Ideal for companies that need consistent legal, solar, or CSR expertise on demand.</p>
+      <div class="em-for">Best for</div>
+      <div class="em-suitable">Growth-stage companies, Fractional GC clients, ongoing CSR compliance</div>
+    </div>
+    <div class="em-card">
+      <div class="em-badge em-badge--sage">Project-Based</div>
+      <h3 class="em-title">Project Engagement</h3>
+      <p class="em-desc">A scoped, time-bound engagement delivering a specific outcome — a feasibility study, a due diligence report, a CSR strategy document, or a governance framework. Clear deliverables, defined timeline, fixed or capped fee.</p>
+      <div class="em-for">Best for</div>
+      <div class="em-suitable">Solar projects, M&amp;A due diligence, BRSR report preparation, one-time legal reviews</div>
+    </div>
+    <div class="em-card">
+      <div class="em-badge em-badge--teal">Strategic</div>
+      <h3 class="em-title">Advisory Board / Strategic Partner</h3>
+      <p class="em-desc">A senior advisor positioned as a strategic partner to your leadership team — attending board meetings, providing legal and strategic counsel, and bringing an external perspective to your most important decisions.</p>
+      <div class="em-for">Best for</div>
+      <div class="em-suitable">Boards seeking independent counsel, PE-backed companies, governance professionalisation</div>
+    </div>
+  </div>
+</section>
+
+<!-- CROSS-VERTICAL SYNERGIES -->
+<section class="section-pad" style="background:var(--warm-white);">
+  <div class="section-intro reveal">
+    <p class="label">The Integration Advantage</p>
+    <h2 class="heading-lg">Where Our Verticals <em>Connect</em></h2>
+    <p class="body-md muted" style="max-width:560px;">The most complex challenges our clients face sit at the intersection of legal, energy, and social impact. Our integrated team handles these seamlessly — without handoffs or knowledge gaps.</p>
+  </div>
+  <div class="synergy-grid reveal">
+    <div class="synergy-card">
+      <div class="synergy-icon">⚖️ + ☀️</div>
+      <h3 class="synergy-title">Legal + Solar</h3>
+      <p class="synergy-text">PPA drafting, grid agreement review, EPC contract structuring, DISCOM regulatory compliance, and FEMA advisory for solar joint ventures — handled by one team with expertise across both disciplines.</p>
+    </div>
+    <div class="synergy-card">
+      <div class="synergy-icon">☀️ + 🌱</div>
+      <h3 class="synergy-title">Solar + CSR/ESG</h3>
+      <p class="synergy-text">Solar projects as CSR interventions (PM-KUSUM, rural electrification), Scope 2 emission reduction reporting, RECs for ESG credibility, and SDG 7 (Affordable Clean Energy) alignment — integrated seamlessly.</p>
+    </div>
+    <div class="synergy-card">
+      <div class="synergy-icon">⚖️ + 🌱</div>
+      <h3 class="synergy-title">Legal + CSR</h3>
+      <p class="synergy-text">Section 135 compliance, CSR committee governance, MCA filing coordination, Section 8 company setup, FCRA advisory, and CSR policy drafting — legal rigour applied to social impact.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW WE WORK PROCESS -->
+<section class="section-pad" style="background:var(--cream);">
+  <div class="section-intro reveal">
+    <p class="label">Our Process</p>
+    <h2 class="heading-lg">How Every Engagement <em>Unfolds</em></h2>
+  </div>
+  <div class="steps-row reveal">
+    <div class="step">
+      <div class="step-num">1</div>
+      <h4 class="step-title">Understand</h4>
+      <p class="step-text">Deep diagnostic of your context, goals, risk landscape, and existing systems. No templates — we start from your reality.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <h4 class="step-title">Organise</h4>
+      <p class="step-text">Structured roadmap with clear priorities, sequenced actions, and governance or project architecture tailored to your situation.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h4 class="step-title">Implement</h4>
+      <p class="step-text">Senior-led execution — contracts drafted, EPC vendors managed, impact frameworks built. We don't just advise; we deliver.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <h4 class="step-title">Strengthen</h4>
+      <p class="step-text">Ongoing review, compliance calendars, monitoring reports, and system strengthening that compounds value over time.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <p class="label label--white reveal">Start the Conversation</p>
+  <h2 class="heading-lg reveal">Not Sure Which Service You Need? <em>Let's Talk.</em></h2>
+  <p class="reveal">Many of our best client relationships began with a single conversation. Tell us your challenge — we'll tell you how we can help.</p>
+  <div class="btn-group reveal">
+    <a href="contact.html" class="btn btn-primary">Book a Free Discovery Call</a>
+    <a href="about.html" class="btn btn-outline-light">Learn About Our Team</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <a href="index.html" class="footer-logo">
+        <img src="assets/logo.jpeg" alt="Sunshine Edge Advisors LLP">
+        <span class="footer-logo-name">Sunshine Edge <span>Advisors LLP</span></span>
+      </a>
+      <p class="footer-tagline">A multidisciplinary advisory firm at the intersection of corporate law, solar energy, and social impact.</p>
+      <p style="font-size:0.82rem;margin-top:1.25rem;"><a href="mailto:connect.sunshine@sunshineedge.in" style="color:var(--gold);">connect.sunshine@sunshineedge.in</a></p>
+    </div>
+    <div>
+      <p class="footer-col-title">Our Practice</p>
+      <ul class="footer-links">
+        <li><a href="legal.html">Corporate Legal Consulting</a></li>
+        <li><a href="solar.html">Solar &amp; Renewable Energy</a></li>
+        <li><a href="csr.html">Social Impact &amp; CSR</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-title">Company</p>
+      <ul class="footer-links">
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="contact.html">Book a Consultation</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-title">Contact</p>
+      <ul class="footer-links">
+        <li><a href="mailto:connect.sunshine@sunshineedge.in">connect.sunshine@sunshineedge.in</a></li>
+        <li><a href="contact.html">Book a Consultation</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Sunshine Edge Advisors LLP. All rights reserved.</span>
+    <span>Corporate Advisory · Solar Energy · Social Impact</span>
+  </div>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>
